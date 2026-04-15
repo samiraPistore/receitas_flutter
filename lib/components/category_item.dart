@@ -5,8 +5,10 @@ import '../utils/app_routes.dart';
 class CategoryItem extends StatelessWidget {
   final Category category;
 
-  const CategoryItem(this.category, {Key? key}) : super(key: key);
+  const CategoryItem(this.category, {Key? key})
+      : super(key: key);
 
+  // Abre tela da categoria
   void _selectCategory(BuildContext context) {
     Navigator.of(context).pushNamed(
       AppRoutes.categoriesMeals,
@@ -18,12 +20,19 @@ class CategoryItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () => _selectCategory(context),
-      splashColor: Theme.of(context).colorScheme.primary,
+
+      splashColor:
+          Theme.of(context).colorScheme.primary,
+
       borderRadius: BorderRadius.circular(15),
+
       child: Container(
         padding: const EdgeInsets.all(15),
+
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(15),
+          borderRadius:
+              BorderRadius.circular(15),
+
           gradient: LinearGradient(
             colors: [
               category.color.withValues(alpha: 0.5),
@@ -33,9 +42,12 @@ class CategoryItem extends StatelessWidget {
             end: Alignment.bottomRight,
           ),
         ),
+
         child: Text(
           category.title,
-          style: Theme.of(context).textTheme.titleLarge,
+          style: Theme.of(context)
+              .textTheme
+              .titleLarge,
         ),
       ),
     );
